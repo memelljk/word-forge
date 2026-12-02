@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WORD FORGE — catch letters, forge words, chain them</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-title">⚒ WORD FORGE</div>
+      <div class="brand-sub">catch · forge · chain</div>
+    </div>
+    <div class="hud-stats">
+      <div class="hud-stat"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-stat"><span class="hud-label">CHAIN</span><span id="hud-chain" class="hud-value">×1</span></div>
+      <div class="hud-stat"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">1:30</span></div>
+    </div>
+    <div class="hud-buttons">
+      <button id="btn-sound" type="button">🔊 Sound on</button>
+      <button id="btn-help" type="button">? How to play</button>
+    </div>
+  </header>
+
+  <div id="feedback" class="feedback info">Catch letters — then forge a word!</div>
+
+  <main id="board">
+    <section id="left-col">
+      <div id="field">
+        <div id="letters"></div>
+        <div id="catcher"></div>
+      </div>
+      <div id="under-field">
+        <div id="slag-bar"><div id="slag-fill"></div><span id="slag-label">SLAG 0/12</span></div>
+        <div class="legend">🔥 <b>Molten</b> letters fall fast &amp; score <b>double</b> &nbsp;·&nbsp; 🗑 Missed letters fill the <b>slag</b> bar — 12 ends the round</div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div class="side-label">YOUR TRAY — caught letters</div>
+      <div id="tray"></div>
+
+      <div class="side-label">FORGE — spell a 3–7 letter word</div>
+      <div id="forge"></div>
+      <button id="btn-forge" type="button">⚒ FORGE WORD &nbsp;(ENTER)</button>
+      <button id="btn-melt" type="button">🫠 MELT TRAY (−5 pts) &nbsp;(DEL)</button>
+      <div id="forge-hint">Catch falling letters to fill your tray.</div>
+
+      <div class="side-label">🔗 CHAIN LINK — the twist</div>
+      <div id="chain-panel">
+        <div class="chain-row"><span>Last word</span><b id="link-word">—</b></div>
+        <div class="chain-row"><span>Link letter</span><b id="link-letter">—</b></div>
+        <div class="chain-note">Your next word must share a letter with the last one to grow the chain: ×2, ×3, ×4, ×5!</div>
+      </div>
+
+      <div class="side-label">WORDS FORGED</div>
+      <div id="words-list"></div>
+    </aside>
+  </main>
+
+  <div id="howto" class="overlay">
+    <div class="card">
+      <div class="card-title">⚒ WORD FORGE</div>
+      <div class="card-tag">Catch falling letters. Forge words. Chain them.</div>
+      <div class="rules">
+        <div class="rule"><span class="rule-icon">🎯</span><div><b>CATCH</b> — Steer the crucible with <b>← →</b> or your <b>mouse</b>. Catch falling letters into your tray (7 max).</div></div>
+        <div class="rule"><span class="rule-icon">⚒</span><div><b>FORGE</b> — <b>Type</b> the letters (or click tray tiles) to spell a <b>3–7 letter word</b>, then press <b>ENTER</b> to forge it. Stuck with letters that spell nothing? Press <b>DEL</b> to <b>MELT</b> your tray (−5 pts).</div></div>
+        <div class="rule"><span class="rule-icon">🔗</span><div><b>CHAIN LINK — the twist!</b> Share a letter with your last forged word to grow the <b>CHAIN: ×2, ×3, ×4, ×5</b>. No shared letter? The chain resets.</div></div>
+        <div class="rule"><span class="rule-icon">🔥</span><div><b>MOLTEN</b> — Orange letters fall fast and score <b>DOUBLE</b> points. Grab them!</div></div>
+        <div class="rule"><span class="rule-icon">🗑</span><div><b>SLAG</b> — Every missed letter fills the slag bar. <b>12 misses</b> ends the round. <b>90 seconds</b> on the clock!</div></div>
+      </div>
+      <div class="controls">← → / A D / mouse — move &nbsp;·&nbsp; Type or click — spell &nbsp;·&nbsp; ENTER — forge &nbsp;·&nbsp; DEL — melt tray &nbsp;·&nbsp; BACKSPACE — undo &nbsp;·&nbsp; P — pause &nbsp;·&nbsp; M — mute</div>
+      <button id="btn-start" type="button" class="big-btn">▶ START FORGING</button>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="card">
+      <div class="card-title small">ROUND OVER!</div>
+      <div id="end-reason" class="card-tag">TIME UP!</div>
+      <div class="end-score-label">FINAL SCORE</div>
+      <div id="end-score">0</div>
+      <div id="end-stats"></div>
+      <div class="side-label">WORDS YOU FORGED</div>
+      <div id="end-words"></div>
+      <button id="btn-again" type="button" class="big-btn">↻ PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <div id="paused" class="overlay hidden">
+    <div class="card narrow">
+      <div class="card-title small">PAUSED</div>
+      <div class="card-tag">Press P to resume forging.</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
